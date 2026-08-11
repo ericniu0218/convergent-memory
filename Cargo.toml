@@ -1,0 +1,27 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/cmem-clock",
+    "crates/cmem-crdt",
+    "crates/cmem-replica",
+    "crates/cmem-sync",
+    "crates/cmem-py",
+    "crates/cmem-bench",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+license = "MIT"
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+proptest = "1"
+rand = { version = "0.9", features = ["small_rng"] }
+cmem-clock = { path = "crates/cmem-clock" }
+cmem-crdt = { path = "crates/cmem-crdt" }
+cmem-replica = { path = "crates/cmem-replica" }
+
+[profile.bench]
+debug = true

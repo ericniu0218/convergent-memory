@@ -1,0 +1,16 @@
+[package]
+name = "cmem-sync"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Deterministic discrete-event gossip simulation for convergent-memory replicas, with convergence and staleness instrumentation"
+
+[dependencies]
+cmem-clock.workspace = true
+cmem-crdt.workspace = true
+cmem-replica.workspace = true
+rand.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true

@@ -1,0 +1,11 @@
+[package]
+name = "cmem-replica"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "The replica layer: identity, clock, and dot allocation around a MemoryStore, plus the state-sync surface"
+
+[dependencies]
+cmem-clock.workspace = true
+cmem-crdt.workspace = true

@@ -1,0 +1,21 @@
+[build-system]
+requires = ["maturin>=1.5,<2.0"]
+build-backend = "maturin"
+
+[project]
+name = "convergent-memory"
+version = "0.1.0"
+description = "CRDT-based shared memory for concurrent AI agents"
+requires-python = ">=3.9"
+dependencies = ["numpy>=1.24"]
+
+[project.optional-dependencies]
+# Real local embedding model (ONNX MiniLM via fastembed) for semantic
+# conflict detection. Unit tests run without it via HashingEmbedder.
+semantic = ["fastembed>=0.4"]
+dev = ["pytest>=8"]
+
+[tool.maturin]
+manifest-path = "crates/cmem-py/Cargo.toml"
+module-name = "convergent_memory._core"
+python-source = "python"

@@ -1,0 +1,20 @@
+[package]
+name = "cmem-bench"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Concurrency benchmark: CRDT replicas vs a naive global-lock baseline"
+
+[dependencies]
+cmem-clock.workspace = true
+cmem-crdt.workspace = true
+cmem-replica.workspace = true
+clap = { version = "4", features = ["derive"] }
+libc = "0.2"
+serde.workspace = true
+serde_json = "1"
+
+[[bin]]
+name = "cmem-bench"
+path = "src/main.rs"
